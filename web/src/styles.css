@@ -1,0 +1,183 @@
+:root {
+  --border: #dee2e6;
+  --header: #f1f3f5;
+  --accent: #1c7ed6;
+  --text: #212529;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+}
+
+.sheet-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.sheet-view header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-view header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.peers {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.peer {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar .inline {
+  display: flex;
+  gap: 4px;
+}
+
+.toolbar .sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.toolbar .status {
+  margin-left: auto;
+  color: #868e96;
+}
+
+.chip {
+  background: #e7f5ff;
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+
+.grid {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  outline: none;
+}
+
+.canvas {
+  position: relative;
+}
+
+.header-row {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--header);
+}
+
+.header,
+.cell,
+.gutter {
+  position: absolute;
+  box-sizing: border-box;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 27px;
+}
+
+.header {
+  top: 0;
+  padding: 0 6px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.header .resize {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  cursor: col-resize;
+}
+
+.gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--header);
+  text-align: center;
+  color: #868e96;
+}
+
+.cell {
+  padding-right: 6px;
+  background: white;
+}
+
+.cell.type-number {
+  text-align: right;
+}
+
+.cell.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.cell.error {
+  color: #c92a2a;
+}
+
+.cell .toggle {
+  border: none;
+  background: none;
+  padding: 0 4px 0 0;
+  cursor: pointer;
+}
+
+.cell-editor {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  padding: 0 4px;
+  font: inherit;
+}
+
+.sheet-list {
+  max-width: 720px;
+  margin: 40px auto;
+}
+
+.sheet-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 0;
+}
