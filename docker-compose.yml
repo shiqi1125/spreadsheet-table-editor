@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sheets
+      POSTGRES_USER: sheets
+      POSTGRES_PASSWORD: sheets
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sheets"]
+      interval: 2s
+      retries: 20
+
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/sheets
+      DATABASE_USER: sheets
+      DATABASE_PASSWORD: sheets
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
