@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: table-editor
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sheets}
+    username: ${DATABASE_USER:sheets}
+    password: ${DATABASE_PASSWORD:sheets}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+sheets:
+  persistence:
+    # ops are buffered in memory and written in batches on this interval
+    flush-interval-ms: 100
+    batch-size: 500
+    # a full snapshot is written after this many ops, so loading a sheet
+    # replays at most this many ops on top of the latest snapshot
+    snapshot-every: 500
+  collab:
+    # ops kept in memory per sheet for transforming late ops and catching up reconnects
+    log-capacity: 10000
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
