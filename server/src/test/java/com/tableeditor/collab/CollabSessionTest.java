@@ -50,11 +50,17 @@ class CollabSessionTest {
     void transformsAgainstConcurrentOpsFromOtherClientsOnly() {
         CollabSession s = session(100);
         s.submit("u1", "o1", 0, new Op.InsertRow(Row.of("x", null), "a"));
-        s.submit("u2", "o2", 0, new Op.InsertRow(Row.of("y", null), "a"));
-        // u1's second op was made after its first, so only u2's op is concurrent with it
-        SubmitResult r = s.submit("u1", "o3", 0, new Op.InsertRow(Row.of("z", null), "a"));
-        assertThat(r.applied()).isEqualTo(new Op.InsertRow(Row.of("z", null), "y"));
-        assertThat(order(s.snapshot())).containsExactly("a", "x", "y", "z", "b", "c");
+        SubmitResult y = s.submit("u2", "o2", 0, new Op.InsertRow(Row.of("y", null), "a"));
+        assertThat(y.applied()).isEqualTo(new Op.InsertRow(Row.of("y", null), "x"));
+
+        // u1 made this after its own insert, so only u2's op counts as concurrent
+        SubmitResult z = s.submit("u1", "o3", 0, new Op.InsertRow(Row.of("z", null), "a"));
+        assertThat(z.applied()).isEqualTo(new Op.InsertRow(Row.of("z", null), "a"));
+
+        // a third client that saw none of them is transformed against all three
+        SubmitResult w = s.submit("u3", "o4", 0, new Op.InsertRow(Row.of("w", null), "a"));
+        assertThat(w.applied()).isEqualTo(new Op.InsertRow(Row.of("w", null), "y"));
+        assertThat(order(s.snapshot())).containsExactly("a", "z", "x", "y", "w", "b", "c");
     }
 
     @Test
